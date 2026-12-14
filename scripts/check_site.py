@@ -13,7 +13,7 @@ class Page(HTMLParser):
   if t=='a':self.links.append(a.get('href',''))
   if t=='img':self.images.append(a)
   if t=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
-pages=['index.html','about/index.html','speaking/index.html','book/index.html','media/index.html']
+pages=['index.html','about/index.html','speaking/index.html','book/index.html','media/index.html','podcasts/index.html']
 for name in pages:
  text=(root/name).read_text();p=Page();p.feed(text)
  assert p.h1==1,(name,'expected one H1')
